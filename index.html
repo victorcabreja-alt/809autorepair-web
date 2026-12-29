@@ -3,37 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>809 Auto Repair LLC | Mulberry, FL</title>
-  <meta name="description" content="809 Auto Repair LLC in Mulberry, FL. Full-range automotive diagnostics, electrical troubleshooting, and mechanical repair." />
+  <title>809 Auto Repair LLC | Precision Diagnostics & Repair — Mulberry, FL</title>
+  <meta name="description" content="809 Auto Repair LLC in Mulberry, FL. OEM-level automotive diagnostics, electrical troubleshooting, and complete mechanical repair." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #0f4c81;
-      --accent: #2b8fd9;
-      --dark: #161c24;
-      --muted: #5a6573;
-      --bg: #f6f8fa;
+      --navy: #0b192c;
+      --navy-light: #132846;
+      --blue: #1d74d8;
+      --blue-hover: #155ab0;
+      --slate: #475569;
+      --text: #0f172a;
+      --bg: #f8fafc;
       --white: #ffffff;
-      --border: #e1e6ec;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      color: var(--dark);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
       background: var(--bg);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
+    h1, h2, h3, .brand strong { font-family: "Barlow", sans-serif; letter-spacing: -0.01em; }
     a { color: inherit; text-decoration: none; }
 
-    /* Header */
+    /* Utility Top Bar */
+    .utility-bar {
+      background: var(--navy);
+      color: #cbd5e1;
+      font-size: 0.84rem;
+    }
+    .utility-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .utility-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+    .utility-links a { display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s; }
+    .utility-links a:hover { color: var(--white); }
+
+    /* Main Header */
     header {
-      background: var(--white);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
     }
-    .topbar {
-      max-width: 1140px;
+    .nav-container {
+      max-width: 1180px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -44,275 +76,279 @@
     }
     .brand {
       display: flex;
-      flex-direction: column;
-      line-height: 1.1;
+      align-items: center;
+      gap: 12px;
     }
-    .brand strong { font-size: 1.6rem; letter-spacing: -0.5px; color: var(--dark); }
-    .brand span { font-size: 0.72rem; letter-spacing: 2px; color: var(--muted); font-weight: 600; }
-    .contact-quick {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 0.92rem;
-      color: var(--muted);
+    .brand-badge {
+      background: var(--navy);
+      color: var(--white);
+      font-family: "Barlow", sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+      border-left: 4px solid var(--blue);
     }
-    .contact-quick a:hover { color: var(--primary); }
-    .actions { display: flex; gap: 10px; }
-    .btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: 0.2s ease;
-      cursor: pointer;
-      border: 1.5px solid var(--accent);
-    }
-    .btn-primary { background: var(--accent); color: var(--white); }
-    .btn-primary:hover { background: var(--primary); border-color: var(--primary); }
-    .btn-outline { background: transparent; color: var(--accent); }
-    .btn-outline:hover { background: var(--accent); color: var(--white); }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-text strong { font-size: 1.15rem; color: var(--navy); text-transform: uppercase; }
+    .brand-text span { font-size: 0.72rem; color: var(--slate); font-weight: 600; letter-spacing: 1px; }
 
-    nav {
-      background: var(--white);
-      border-top: 1px solid var(--border);
-    }
     nav ul {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 20px;
       list-style: none;
       display: flex;
       flex-wrap: wrap;
       gap: 24px;
+      align-items: center;
     }
     nav a {
-      display: block;
-      padding: 12px 0;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      letter-spacing: 0.5px;
-      color: var(--muted);
+      color: var(--slate);
+      transition: color 0.2s;
     }
-    nav a:hover { color: var(--primary); }
+    nav a:hover { color: var(--blue); }
+
+    .header-cta { display: flex; gap: 10px; align-items: center; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--navy); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-white-outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.35); }
+    .btn-white-outline:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
 
     /* Hero */
     .hero {
-      background: linear-gradient(120deg, rgba(15, 76, 129, 0.92), rgba(22, 28, 36, 0.88));
+      background:
+        radial-gradient(circle at 85% 20%, rgba(29, 116, 216, 0.28), transparent 45%),
+        linear-gradient(135deg, var(--navy) 0%, #0f2544 100%);
       color: var(--white);
-      padding: 72px 20px;
+      padding: 84px 20px 92px;
+      position: relative;
+      overflow: hidden;
     }
     .hero-inner {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: center;
     }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 14px; }
-    .hero p { max-width: 640px; font-size: 1.05rem; color: #dbe6f2; margin-bottom: 28px; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(29, 116, 216, 0.18);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      line-height: 1.08;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      font-size: 1.06rem;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
     .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(6px);
+    }
+    .hero-panel h3 { font-size: 1.1rem; margin-bottom: 14px; color: var(--white); }
+    .hero-list { list-style: none; display: grid; gap: 12px; font-size: 0.92rem; color: #e2e8f0; }
+    .hero-list li { display: flex; align-items: flex-start; gap: 10px; }
+    .hero-list svg { flex-shrink: 0; margin-top: 3px; color: #60a5fa; }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .trust-item { display: flex; align-items: center; gap: 12px; }
+    .trust-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--blue);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .trust-item strong { display: block; font-size: 0.92rem; color: var(--navy); }
+    .trust-item span { font-size: 0.8rem; color: var(--slate); }
 
     /* Sections */
     section {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 56px 20px;
+      padding: 72px 20px;
+      scroll-margin-top: 90px; /* Evita que el header fijo tape el título */
     }
-    h2 {
-      font-size: 1.7rem;
-      margin-bottom: 10px;
-      color: var(--dark);
+    .section-head { margin-bottom: 36px; max-width: 680px; }
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--blue);
+      margin-bottom: 6px;
+      display: block;
     }
-    .subtitle { color: var(--muted); margin-bottom: 28px; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--navy); margin-bottom: 10px; }
+    .subtitle { color: var(--slate); font-size: 1rem; }
 
     /* Services Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
     }
     .card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px;
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--primary); }
-    .card p { font-size: 0.92rem; color: var(--muted); }
+    .card:hover { transform: translateY(-3px); border-color: #bfdbfe; }
+    .card-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: var(--blue);
+      display: grid; place-items: center;
+      margin-bottom: 16px;
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--navy); }
+    .card p { font-size: 0.92rem; color: var(--slate); }
 
-    /* Bookings */
+    /* Appointments Band */
     .bookings-box {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 28px;
-      text-align: center;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 44px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow);
     }
+    .bookings-box h3 { font-size: 1.6rem; margin-bottom: 8px; }
+    .bookings-box p { color: #cbd5e1; max-width: 560px; font-size: 0.98rem; }
+    .bookings-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     /* Contact & Map */
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-      align-items: start;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
     }
-    .info-list { list-style: none; display: grid; gap: 14px; }
-    .info-list li {
+    .info-stack { display: grid; gap: 14px; align-content: start; }
+    .info-card {
       background: var(--white);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      box-shadow: var(--shadow);
     }
-    .info-list strong { display: block; font-size: 0.82rem; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .info-card svg { color: var(--blue); flex-shrink: 0; margin-top: 2px; }
+    .info-card strong {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--slate);
+      margin-bottom: 4px;
+    }
+    .info-card a:hover { color: var(--blue); }
     .map-wrap {
-      border-radius: 10px;
+      border-radius: var(--radius);
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--white);
+      box-shadow: var(--shadow);
+      min-height: 360px;
     }
-    .map-wrap iframe { display: block; width: 100%; height: 380px; border: 0; }
+    .map-wrap iframe { display: block; width: 100%; height: 100%; min-height: 360px; border: 0; }
 
+    /* Footer */
     footer {
-      background: var(--dark);
-      color: #a9b4c2;
-      text-align: center;
-      padding: 26px 20px;
+      background: var(--navy);
+      color: #94a3b8;
+      padding: 36px 20px;
       font-size: 0.88rem;
       margin-top: 24px;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner, .contact-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+      .hero { padding: 56px 20px; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="topbar">
-      <div class="brand">
-        <strong>809</strong>
-        <span>AUTO REPAIR LLC</span>
-      </div>
-      <div class="contact-quick">
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <div class="utility-links">
         <a data-field="address-link" href="https://share.google/jKDSqei5R3OyP0BDP" target="_blank" rel="noopener">
-          📍 <span data-field="address">111 SW 2nd Ave, Mulberry, FL 33860</span>
-        </a>
-        <a data-field="phone-link" href="tel:+18135150202">
-          📞 <span data-field="phone">(813) 515-0202</span>
-        </a>
-      </div>
-      <div class="actions">
-        <a class="btn btn-primary" href="#appointments">Make Appointment</a>
-        <a class="btn btn-outline" data-field="phone-link-btn" href="tel:+18135150202">Call Now</a>
-      </div>
-    </div>
-    <nav>
-      <ul>
-        <li><a href="#home">HOME</a></li>
-        <li><a href="#services">SERVICES</a></li>
-        <li><a href="#appointments">APPOINTMENTS</a></li>
-        <li><a href="#contact">CONTACT & LOCATION</a></li>
-        <li><a href="https://share.google/jKDSqei5R3OyP0BDP" target="_blank" rel="noopener">GOOGLE REVIEWS ↗</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <div id="home" class="hero">
-    <div class="hero-inner">
-      <h1>Diagnostic and Repair</h1>
-      <p>
-        809 Auto Repair LLC is a trusted auto repair shop in Mulberry, FL. We deliver precision diagnostics,
-        electrical troubleshooting, and full mechanical services—from routine maintenance to complete engine work.
-      </p>
-      <div class="hero-btns">
-        <a class="btn btn-primary" href="#appointments">Schedule Service</a>
-        <a class="btn btn-outline" style="color:#fff; border-color:#fff;" href="https://share.google/jKDSqei5R3OyP0BDP" target="_blank" rel="noopener">Get Directions</a>
-      </div>
-    </div>
-  </div>
-
-  <section id="services">
-    <h2>Our Services</h2>
-    <p class="subtitle">Professional diagnostics and repair performed by experienced technicians.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Computer & Electrical Diagnostics</h3>
-        <p>Advanced OEM-level fault code analysis, wiring, CAN bus networks, and module troubleshooting.</p>
-      </div>
-      <div class="card">
-        <h3>Engine & Mechanical Repair</h3>
-        <p>Check engine light diagnostics, cooling systems, belts, gaskets, and major engine repairs.</p>
-      </div>
-      <div class="card">
-        <h3>Brakes, Steering & Suspension</h3>
-        <p>Brake pads, rotors, calipers, shocks, struts, and front-end components for safe handling.</p>
-      </div>
-      <div class="card">
-        <h3>Preventive Maintenance & A/C</h3>
-        <p>Oil changes, fluid flushes, battery/charging system checks, and A/C diagnostics and recharge.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="appointments">
-    <h2>Make an Appointment</h2>
-    <p class="subtitle">Book your visit online or call us directly at <span data-field="phone">(813) 515-0202</span>.</p>
-    <div class="bookings-box">
-      <!-- PEGA AQUÍ EL IFRAME DE MICROSOFT BOOKINGS CUANDO LO TENGAS LISTO -->
-      <p style="margin-bottom:16px; color:var(--muted);">
-        Online scheduling via Microsoft Bookings will appear here. Need service today?
-      </p>
-      <a class="btn btn-primary" data-field="phone-link-cta" href="tel:+18135150202">Call or Text (813) 515-0202</a>
-    </div>
-  </section>
-
-  <section id="contact">
-    <h2>Shop Location & Information</h2>
-    <p class="subtitle">We are glad to help you with your vehicle. Stop by, give us a call, or send a text message.</p>
-    <div class="contact-grid">
-      <ul class="info-list">
-        <li>
-          <strong>Phone (Office)</strong>
-          <a data-field="phone-link-info" href="tel:+18135150202"><span data-field="phone">(813) 515-0202</span></a>
-        </li>
-        <li>
-          <strong>Address</strong>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <span data-field="address">111 SW 2nd Ave, Mulberry, FL 33860</span>
-        </li>
-        <li>
-          <strong>Working Hours (Live on Google)</strong>
-          <a href="https://share.google/jKDSqei5R3OyP0BDP" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600;">
-            Check live hours & holiday updates on Google Maps ↗
-          </a>
-        </li>
-      </ul>
-
-      <div class="map-wrap">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3526.2360425499764!2d-81.97795352400307!3d27.894728917201128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88dd3b48b4a32d5f%3A0xc7b6a5f4a3b9aa32!2s809%20Auto%20Repair!5e0!3m2!1sen!2sus!4v1798520354938!5m2!1sen!2sus"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          title="809 Auto Repair Location">
-        </iframe>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    © <span id="year"></span> 809 Auto Repair LLC — 111 SW 2nd Ave, Mulberry, FL 33860
-  </footer>
-
-  <script>
-    // Configuración centralizada (lista para conectar a /api/business-info con Google Places API en el futuro)
-    const BUSINESS_CONFIG = {
-      name: "809 Auto Repair LLC",
-      phoneDisplay: "(813) 515-0202",
-      phoneHref: "tel:+18135150202",
-      address: "111 SW 2nd Ave, Mulberry, FL 33860",
-      googleProfileUrl: "https://share.google/jKDSqei5R3OyP0BDP"
-    };
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-    document.querySelectorAll('[data-field="phone"]').forEach(el => el.textContent = BUSINESS_CONFIG.phoneDisplay);
-    document.querySelectorAll('[data-field="address"]').forEach(el => el.textContent = BUSINESS_CONFIG.address);
-    document.querySelectorAll('[data-field^="phone-link"]').forEach(el => el.href = BUSINESS_CONFIG.phoneHref);
-  </script>
-
-</body>
-</html>
+        </a>
