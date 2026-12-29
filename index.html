@@ -1,11 +1,318 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>809 Auto Repair</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>809 Auto Repair LLC | Mulberry, FL</title>
+  <meta name="description" content="809 Auto Repair LLC in Mulberry, FL. Full-range automotive diagnostics, electrical troubleshooting, and mechanical repair." />
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --accent: #2b8fd9;
+      --dark: #161c24;
+      --muted: #5a6573;
+      --bg: #f6f8fa;
+      --white: #ffffff;
+      --border: #e1e6ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--dark);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand strong { font-size: 1.6rem; letter-spacing: -0.5px; color: var(--dark); }
+    .brand span { font-size: 0.72rem; letter-spacing: 2px; color: var(--muted); font-weight: 600; }
+    .contact-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .contact-quick a:hover { color: var(--primary); }
+    .actions { display: flex; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s ease;
+      cursor: pointer;
+      border: 1.5px solid var(--accent);
+    }
+    .btn-primary { background: var(--accent); color: var(--white); }
+    .btn-primary:hover { background: var(--primary); border-color: var(--primary); }
+    .btn-outline { background: transparent; color: var(--accent); }
+    .btn-outline:hover { background: var(--accent); color: var(--white); }
+
+    nav {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+    nav ul {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    nav a {
+      display: block;
+      padding: 12px 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    nav a:hover { color: var(--primary); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(120deg, rgba(15, 76, 129, 0.92), rgba(22, 28, 36, 0.88));
+      color: var(--white);
+      padding: 72px 20px;
+    }
+    .hero-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 14px; }
+    .hero p { max-width: 640px; font-size: 1.05rem; color: #dbe6f2; margin-bottom: 28px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Sections */
+    section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+    h2 {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    .subtitle { color: var(--muted); margin-bottom: 28px; }
+
+    /* Services Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--primary); }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Bookings */
+    .bookings-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    /* Contact & Map */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .info-list { list-style: none; display: grid; gap: 14px; }
+    .info-list li {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .info-list strong { display: block; font-size: 0.82rem; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .map-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--white);
+    }
+    .map-wrap iframe { display: block; width: 100%; height: 380px; border: 0; }
+
+    footer {
+      background: var(--dark);
+      color: #a9b4c2;
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+  </style>
 </head>
 <body>
-  <h1>809 Auto Repair — En construcción</h1>
+
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <strong>809</strong>
+        <span>AUTO REPAIR LLC</span>
+      </div>
+      <div class="contact-quick">
+        <a data-field="address-link" href="https://share.google/jKDSqei5R3OyP0BDP" target="_blank" rel="noopener">
+          📍 <span data-field="address">111 SW 2nd Ave, Mulberry, FL 33860</span>
+        </a>
+        <a data-field="phone-link" href="tel:+18135150202">
+          📞 <span data-field="phone">(813) 515-0202</span>
+        </a>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="#appointments">Make Appointment</a>
+        <a class="btn btn-outline" data-field="phone-link-btn" href="tel:+18135150202">Call Now</a>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#services">SERVICES</a></li>
+        <li><a href="#appointments">APPOINTMENTS</a></li>
+        <li><a href="#contact">CONTACT & LOCATION</a></li>
+        <li><a href="https://share.google/jKDSqei5R3OyP0BDP" target="_blank" rel="noopener">GOOGLE REVIEWS ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="home" class="hero">
+    <div class="hero-inner">
+      <h1>Diagnostic and Repair</h1>
+      <p>
+        809 Auto Repair LLC is a trusted auto repair shop in Mulberry, FL. We deliver precision diagnostics,
+        electrical troubleshooting, and full mechanical services—from routine maintenance to complete engine work.
+      </p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#appointments">Schedule Service</a>
+        <a class="btn btn-outline" style="color:#fff; border-color:#fff;" href="https://share.google/jKDSqei5R3OyP0BDP" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <h2>Our Services</h2>
+    <p class="subtitle">Professional diagnostics and repair performed by experienced technicians.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Computer & Electrical Diagnostics</h3>
+        <p>Advanced OEM-level fault code analysis, wiring, CAN bus networks, and module troubleshooting.</p>
+      </div>
+      <div class="card">
+        <h3>Engine & Mechanical Repair</h3>
+        <p>Check engine light diagnostics, cooling systems, belts, gaskets, and major engine repairs.</p>
+      </div>
+      <div class="card">
+        <h3>Brakes, Steering & Suspension</h3>
+        <p>Brake pads, rotors, calipers, shocks, struts, and front-end components for safe handling.</p>
+      </div>
+      <div class="card">
+        <h3>Preventive Maintenance & A/C</h3>
+        <p>Oil changes, fluid flushes, battery/charging system checks, and A/C diagnostics and recharge.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="appointments">
+    <h2>Make an Appointment</h2>
+    <p class="subtitle">Book your visit online or call us directly at <span data-field="phone">(813) 515-0202</span>.</p>
+    <div class="bookings-box">
+      <!-- PEGA AQUÍ EL IFRAME DE MICROSOFT BOOKINGS CUANDO LO TENGAS LISTO -->
+      <p style="margin-bottom:16px; color:var(--muted);">
+        Online scheduling via Microsoft Bookings will appear here. Need service today?
+      </p>
+      <a class="btn btn-primary" data-field="phone-link-cta" href="tel:+18135150202">Call or Text (813) 515-0202</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Shop Location & Information</h2>
+    <p class="subtitle">We are glad to help you with your vehicle. Stop by, give us a call, or send a text message.</p>
+    <div class="contact-grid">
+      <ul class="info-list">
+        <li>
+          <strong>Phone (Office)</strong>
+          <a data-field="phone-link-info" href="tel:+18135150202"><span data-field="phone">(813) 515-0202</span></a>
+        </li>
+        <li>
+          <strong>Address</strong>
+          <span data-field="address">111 SW 2nd Ave, Mulberry, FL 33860</span>
+        </li>
+        <li>
+          <strong>Working Hours (Live on Google)</strong>
+          <a href="https://share.google/jKDSqei5R3OyP0BDP" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600;">
+            Check live hours & holiday updates on Google Maps ↗
+          </a>
+        </li>
+      </ul>
+
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3526.2360425499764!2d-81.97795352400307!3d27.894728917201128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88dd3b48b4a32d5f%3A0xc7b6a5f4a3b9aa32!2s809%20Auto%20Repair!5e0!3m2!1sen!2sus!4v1798520354938!5m2!1sen!2sus"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          title="809 Auto Repair Location">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> 809 Auto Repair LLC — 111 SW 2nd Ave, Mulberry, FL 33860
+  </footer>
+
+  <script>
+    // Configuración centralizada (lista para conectar a /api/business-info con Google Places API en el futuro)
+    const BUSINESS_CONFIG = {
+      name: "809 Auto Repair LLC",
+      phoneDisplay: "(813) 515-0202",
+      phoneHref: "tel:+18135150202",
+      address: "111 SW 2nd Ave, Mulberry, FL 33860",
+      googleProfileUrl: "https://share.google/jKDSqei5R3OyP0BDP"
+    };
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.querySelectorAll('[data-field="phone"]').forEach(el => el.textContent = BUSINESS_CONFIG.phoneDisplay);
+    document.querySelectorAll('[data-field="address"]').forEach(el => el.textContent = BUSINESS_CONFIG.address);
+    document.querySelectorAll('[data-field^="phone-link"]').forEach(el => el.href = BUSINESS_CONFIG.phoneHref);
+  </script>
+
 </body>
 </html>
