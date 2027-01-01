@@ -116,20 +116,20 @@ async function createListItem(token, siteId, listName, fields) {
 }
 
 async function sendNotificationEmail(token, mailFrom, mailTo, data, refId) {
-  const vehicle = [data.year, data.make, data.model, data.trim].filter(Boolean).join(" ") || "No especificado";
+  const vehicle = [data.year, data.make, data.model, data.trim].filter(Boolean).join(" ") || "Not specified";
   const rows = [
-    ["Referencia", refId],
-    ["Cliente", data.customerName],
-    ["Teléfono", data.phone],
-    ["Vehículo", vehicle],
+    ["Reference", refId],
+    ["Customer", data.customerName],
+    ["Phone", data.phone],
+    ["Vehicle", vehicle],
     ["VIN", data.vin || "—"],
-    ["Motor", data.engine || "—"],
-    ["Combustible / Tracción", [data.fuelType, data.driveType].filter(Boolean).join(" / ") || "—"],
-    ["Carrocería", data.bodyClass || "—"],
-    ["Fecha solicitada", data.preferredDate || "—"],
-    ["Hora solicitada", data.preferredTime || "—"],
-    ["Síntomas / Servicio", data.issueDescription || "—"],
-    ["Consentimiento SMS", data.smsConsent ? "Sí" : "No"]
+    ["Engine", data.engine || "—"],
+    ["Fuel / Drivetrain", [data.fuelType, data.driveType].filter(Boolean).join(" / ") || "—"],
+    ["Body Style", data.bodyClass || "—"],
+    ["Requested Date", data.preferredDate || "—"],
+    ["Requested Time", data.preferredTime || "—"],
+    ["Service / Issue", data.issueDescription || "—"],
+    ["SMS Consent", data.smsConsent ? "Yes" : "No"]
   ];
 
   const htmlRows = rows
@@ -144,7 +144,7 @@ async function sendNotificationEmail(token, mailFrom, mailTo, data, refId) {
     <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;">
       <div style="background:#0b192c;color:#ffffff;padding:16px 20px;border-left:5px solid #1d74d8;">
         <h2 style="margin:0;font-size:18px;">New Appointment — 809 Auto Repair LLC</h2>
-        <p style="margin:4px 0 0;font-size:13px;color:#cbd5e1;">Referencia: <strong>${escapeHtml(refId)}</strong></p>
+        <p style="margin:4px 0 0;font-size:13px;color:#cbd5e1;">Reference: <strong>${escapeHtml(refId)}</strong></p>
       </div>
       <table style="border-collapse:collapse;width:100%;font-size:14px;margin-top:12px;">
         ${htmlRows}
@@ -184,7 +184,7 @@ module.exports = async function (context, req) {
       context.res = {
         status: 400,
         headers: { "Content-Type": "application/json" },
-        body: { error: "JSON inválido en el cuerpo de la solicitud." }
+        body: { error: "Invalid JSON in request body." }
       };
       return;
     }
@@ -194,7 +194,7 @@ module.exports = async function (context, req) {
     context.res = {
       status: 400,
       headers: { "Content-Type": "application/json" },
-      body: { error: "Faltan datos obligatorios (customerName o phone)." }
+      body: { error: "Missing required fields (customerName or phone)." }
     };
     return;
   }
@@ -231,11 +231,11 @@ module.exports = async function (context, req) {
   const mailTo = process.env.MAIL_TO || "appointments@809autorepair.com";
 
   if (!tenantId || !clientId || !clientSecret) {
-    context.log.error("Faltan variables de entorno TENANT_ID, CLIENT_ID o CLIENT_SECRET.");
+    context.log.error("Missing environment variables: TENANT_ID, CLIENT_ID, or CLIENT_SECRET.");
     context.res = {
       status: 500,
       headers: { "Content-Type": "application/json" },
-      body: { error: "API sin credenciales de Microsoft Entra ID configuradas." }
+      body: { error: "API is missing configured Microsoft Entra ID credentials." }
     };
     return;
   }
@@ -273,11 +273,11 @@ module.exports = async function (context, req) {
   try {
     token = await getAccessToken(tenantId, clientId, clientSecret);
   } catch (err) {
-    context.log.error("Error obteniendo token OAuth:", err.message);
+    context.log.error("Error obtaining OAuth token:", err.message);
     context.res = {
       status: 502,
       headers: { "Content-Type": "application/json" },
-      body: { error: "Error de autenticación con Microsoft Graph." }
+      body: { error: "Microsoft Graph authentication error." }
     };
     return;
   }
@@ -287,21 +287,21 @@ module.exports = async function (context, req) {
     await createListItem(token, siteId, spListName, fields);
     savedToList = true;
   } catch (err) {
-    context.log.error("Error guardando en SharePoint List:", err.message);
+    context.log.error("Error saving to SharePoint List:", err.message);
   }
 
   try {
     await sendNotificationEmail(token, mailFrom, mailTo, normalized, refId);
     emailSent = true;
   } catch (err) {
-    context.log.error("Error enviando correo vía Graph:", err.message);
+    context.log.error("Error sending email via Graph:", err.message);
   }
 
   if (!savedToList && !emailSent) {
     context.res = {
       status: 502,
       headers: { "Content-Type": "application/json" },
-      body: { error: "No se pudo guardar la cita ni enviar el correo.", savedToList, emailSent }
+      body: { error: "Failed to save appointment and send email.", savedToList, emailSent }
     };
     return;
   }
