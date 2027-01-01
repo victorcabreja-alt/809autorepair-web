@@ -143,7 +143,7 @@ async function sendNotificationEmail(token, mailFrom, mailTo, data, refId) {
   const htmlBody = `
     <div style="font-family:Arial,sans-serif;max-width:620px;margin:0 auto;">
       <div style="background:#0b192c;color:#ffffff;padding:16px 20px;border-left:5px solid #1d74d8;">
-        <h2 style="margin:0;font-size:18px;">Nueva Cita — 809 Auto Repair LLC</h2>
+        <h2 style="margin:0;font-size:18px;">New Appointment — 809 Auto Repair LLC</h2>
         <p style="margin:4px 0 0;font-size:13px;color:#cbd5e1;">Referencia: <strong>${escapeHtml(refId)}</strong></p>
       </div>
       <table style="border-collapse:collapse;width:100%;font-size:14px;margin-top:12px;">
@@ -155,7 +155,7 @@ async function sendNotificationEmail(token, mailFrom, mailTo, data, refId) {
   const url = `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(mailFrom)}/sendMail`;
   const payload = {
     message: {
-      subject: `Nueva Cita [${refId}] - ${data.customerName} (${vehicle})`,
+      subject: `New Appointment [${refId}] - ${data.customerName} (${vehicle})`,
       body: { contentType: "HTML", content: htmlBody },
       toRecipients: [{ emailAddress: { address: mailTo } }]
     },
