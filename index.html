@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>809 Auto Repair LLC | Precision Diagnostics & Repair — Mulberry, FL</title>
-  <meta name="description" content="809 Auto Repair LLC in Mulberry, FL. OEM-level automotive diagnostics, electrical troubleshooting, and complete mechanical repair." />
+  <title>Privacy Policy | 809 Auto Repair LLC</title>
+  <meta name="description" content="Privacy Policy for 809 Auto Repair LLC in Mulberry, FL." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #0b192c;
-      --navy-light: #132846;
       --blue: #1d74d8;
       --blue-hover: #155ab0;
       --slate: #475569;
@@ -22,63 +21,36 @@
       --radius: 12px;
       --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--text);
       background: var(--bg);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, .brand strong { font-family: "Barlow", sans-serif; letter-spacing: -0.01em; }
-    a { color: inherit; text-decoration: none; }
+    h1, h2, .brand strong { font-family: "Barlow", sans-serif; letter-spacing: -0.01em; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-    /* Utility Top Bar */
-    .utility-bar {
-      background: var(--navy);
-      color: #cbd5e1;
-      font-size: 0.84rem;
-    }
-    .utility-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 8px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .utility-links { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
-    .utility-links a { display: inline-flex; align-items: center; gap: 6px; transition: color 0.2s; }
-    .utility-links a:hover { color: var(--white); }
-
-    /* Main Header */
     header {
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 1000;
     }
     .nav-container {
-      max-width: 1180px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; color: inherit; }
+    .brand:hover { text-decoration: none; }
     .brand-badge {
       background: var(--navy);
       color: var(--white);
@@ -87,499 +59,133 @@
       font-size: 1.35rem;
       padding: 6px 12px;
       border-radius: 8px;
-      letter-spacing: 0.5px;
       border-left: 4px solid var(--blue);
     }
     .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
     .brand-text strong { font-size: 1.15rem; color: var(--navy); text-transform: uppercase; }
     .brand-text span { font-size: 0.72rem; color: var(--slate); font-weight: 600; letter-spacing: 1px; }
+    .back-link { font-size: 0.9rem; font-weight: 600; color: var(--navy); }
+    .back-link:hover { color: var(--blue); text-decoration: none; }
 
-    nav ul {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      align-items: center;
-    }
-    nav a {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--slate);
-      transition: color 0.2s;
-    }
-    nav a:hover { color: var(--blue); }
-
-    .header-cta { display: flex; gap: 10px; align-items: center; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: all 0.2s ease;
-      cursor: pointer;
-      border: 1.5px solid transparent;
-    }
-    .btn-primary { background: var(--blue); color: var(--white); }
-    .btn-primary:hover { background: var(--blue-hover); transform: translateY(-1px); }
-    .btn-outline { background: transparent; color: var(--navy); border-color: var(--border); }
-    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
-    .btn-white-outline { background: transparent; color: var(--white); border-color: rgba(255,255,255,0.35); }
-    .btn-white-outline:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
-
-    /* Hero */
-    .hero {
-      background:
-        radial-gradient(circle at 85% 20%, rgba(29, 116, 216, 0.28), transparent 45%),
-        linear-gradient(135deg, var(--navy) 0%, #0f2544 100%);
-      color: var(--white);
-      padding: 84px 20px 92px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 40px;
-      align-items: center;
-    }
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(29, 116, 216, 0.18);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      color: #93c5fd;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
-      line-height: 1.08;
-      font-weight: 800;
-      margin-bottom: 18px;
-    }
-    .hero p {
-      font-size: 1.06rem;
-      color: #cbd5e1;
-      max-width: 600px;
-      margin-bottom: 30px;
-    }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
-
-    .hero-panel {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: var(--radius);
-      padding: 28px;
-      backdrop-filter: blur(6px);
-    }
-    .hero-panel h3 { font-size: 1.1rem; margin-bottom: 14px; color: var(--white); }
-    .hero-list { list-style: none; display: grid; gap: 12px; font-size: 0.92rem; color: #e2e8f0; }
-    .hero-list li { display: flex; align-items: flex-start; gap: 10px; }
-    .hero-list svg { flex-shrink: 0; margin-top: 3px; color: #60a5fa; }
-
-    /* Trust Strip */
-    .trust-strip {
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-    }
-    .trust-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 22px 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-    }
-    .trust-item { display: flex; align-items: center; gap: 12px; }
-    .trust-icon {
-      width: 40px; height: 40px;
-      border-radius: 10px;
-      background: #eff6ff;
-      color: var(--blue);
-      display: grid; place-items: center;
-      flex-shrink: 0;
-    }
-    .trust-item strong { display: block; font-size: 0.92rem; color: var(--navy); }
-    .trust-item span { font-size: 0.8rem; color: var(--slate); }
-
-    /* Sections */
-    section {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 72px 20px;
-      scroll-margin-top: 90px; /* Evita que el header fijo tape el título */
-    }
-    .section-head { margin-bottom: 36px; max-width: 680px; }
-    .eyebrow {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: var(--blue);
-      margin-bottom: 6px;
-      display: block;
-    }
-    h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--navy); margin-bottom: 10px; }
-    .subtitle { color: var(--slate); font-size: 1rem; }
-
-    /* Services Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-    .card {
+    main { max-width: 960px; margin: 40px auto; padding: 0 20px; }
+    .policy-card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 26px;
+      padding: 40px 32px;
       box-shadow: var(--shadow);
-      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover { transform: translateY(-3px); border-color: #bfdbfe; }
-    .card-icon {
-      width: 44px; height: 44px;
-      border-radius: 10px;
-      background: #eff6ff;
-      color: var(--blue);
-      display: grid; place-items: center;
-      margin-bottom: 16px;
-    }
-    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--navy); }
-    .card p { font-size: 0.92rem; color: var(--slate); }
+    h1 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); color: var(--navy); margin-bottom: 6px; }
+    .updated { font-size: 0.88rem; color: var(--slate); margin-bottom: 28px; }
+    h2 { font-size: 1.25rem; color: var(--navy); margin: 26px 0 8px; }
+    p, li { font-size: 0.95rem; color: #334155; margin-bottom: 10px; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
 
-    /* Appointments Band */
-    .bookings-box {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-      color: var(--white);
-      border-radius: 16px;
-      padding: 44px 32px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      box-shadow: var(--shadow);
-    }
-    .bookings-box h3 { font-size: 1.6rem; margin-bottom: 8px; }
-    .bookings-box p { color: #cbd5e1; max-width: 560px; font-size: 0.98rem; }
-    .bookings-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-    /* Contact & Map */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 28px;
-      align-items: stretch;
-    }
-    .info-stack { display: grid; gap: 14px; align-content: start; }
-    .info-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      box-shadow: var(--shadow);
-    }
-    .info-card svg { color: var(--blue); flex-shrink: 0; margin-top: 2px; }
-    .info-card strong {
-      display: block;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--slate);
-      margin-bottom: 4px;
-    }
-    .info-card a:hover { color: var(--blue); }
-    .map-wrap {
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--white);
-      box-shadow: var(--shadow);
-      min-height: 360px;
-    }
-    .map-wrap iframe { display: block; width: 100%; height: 100%; min-height: 360px; border: 0; }
-
-    /* Footer */
     footer {
       background: var(--navy);
       color: #94a3b8;
-      padding: 36px 20px;
+      padding: 28px 20px;
       font-size: 0.88rem;
-      margin-top: 24px;
+      margin-top: 48px;
     }
     .footer-inner {
-      max-width: 1180px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
-
-    @media (max-width: 900px) {
-      .hero-inner, .contact-grid { grid-template-columns: 1fr; }
-      nav { display: none; }
-      .hero { padding: 56px 20px; }
+    footer a { color: #e2e8f0; text-decoration: underline; }
+    @media (max-width: 600px) {
+      .policy-card { padding: 28px 20px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Utility Bar -->
-  <div class="utility-bar">
-    <div class="utility-inner">
-      <div class="utility-links">
-        <a data-field="address-link" href="https://share.google/jKDSqei5R3OyP0BDP" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span data-field="address">111 SW 2nd Ave, Mulberry, FL 33860</span>
-        </a>
-        <a data-field="phone-link" href="tel:+18135150202">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span data-field="phone">(813) 515-0202</span>
-        </a>
-      </div>
-      <div>Mulberry, FL • Precision Diagnostics & Repair</div>
-    </div>
-  </div>
-
-  <!-- Main Header -->
   <header>
     <div class="nav-container">
-      <a href="#home" class="brand">
+      <a href="index.html" class="brand">
         <div class="brand-badge">809</div>
         <div class="brand-text">
           <strong>Auto Repair</strong>
           <span>Mulberry, Florida</span>
         </div>
       </a>
-
-      <nav>
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#appointments">Appointments</a></li>
-          <li><a href="#contact">Contact & Map</a></li>
-          <li><a href="https://share.google/jKDSqei5R3OyP0BDP" target="_blank" rel="noopener">Google Profile ↗</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-cta">
-        <a class="btn btn-outline" data-field="phone-link-hdr" href="tel:+18135150202">Call Now</a>
-        <a class="btn btn-primary" href="#appointments">Make Appointment</a>
-      </div>
+      <a href="index.html" class="back-link">&larr; Back to Home</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <div id="home" class="hero">
-    <div class="hero-inner">
-      <div>
-        <span class="hero-tag">Mulberry, FL Automotive Specialists</span>
-        <h1>OEM-Level Diagnostics & Complete Auto Repair</h1>
-        <p>
-          809 Auto Repair LLC delivers factory-grade electrical troubleshooting, module diagnostics, and
-          dependable mechanical repair for domestic, Asian, and European vehicles.
-        </p>
-        <div class="hero-btns">
-          <a class="btn btn-primary" href="#appointments">Schedule Service</a>
-          <a class="btn btn-white-outline" href="https://share.google/jKDSqei5R3OyP0BDP" target="_blank" rel="noopener">Get Directions ↗</a>
-        </div>
-      </div>
+  <main>
+    <article class="policy-card">
+      <h1>Privacy Policy</h1>
+      <p class="updated">Effective Date: January 1, 2027</p>
 
-      <div class="hero-panel">
-        <h3>Why Drivers Choose 809 Auto Repair</h3>
-        <ul class="hero-list">
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Root-cause electrical & CAN bus diagnostics—no guesswork.</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Clear repair estimates before any work begins.</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Domestic, Asian, European & Hybrid/EV systems.</span>
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <span>Conveniently located in Downtown Mulberry, FL.</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
+      <p>
+        809 Auto Repair LLC (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) respects your privacy. This Privacy Policy explains how we collect, use, and protect information when you visit <strong>809autorepair.com</strong> or contact our shop in Mulberry, Florida.
+      </p>
 
-  <!-- Trust Strip -->
-  <div class="trust-strip">
-    <div class="trust-inner">
-      <div class="trust-item">
-        <div class="trust-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-        <div><strong>Factory-Grade Scan Tools</strong><span>Accurate fault isolation</span></div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div><strong>Quality OEM & Pro Parts</strong><span>Built for long-term reliability</span></div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <div><strong>Fast Turnaround</strong><span>Respecting your schedule</span></div>
-      </div>
-    </div>
-  </div>
+      <h2>1. Information We Collect</h2>
+      <p>We may collect limited personal and vehicle information that you voluntarily provide when you call, text, email, or schedule service with us, including:</p>
+      <ul>
+        <li>Your name, phone number, and email address.</li>
+        <li>Vehicle details (year, make, model, VIN, or service history you share).</li>
+        <li>Appointment requests and communication preferences.</li>
+      </ul>
 
-  <!-- Services Section -->
-  <section id="services">
-    <div class="section-head">
-      <span class="eyebrow">What We Do</span>
-      <h2>Comprehensive Automotive Services</h2>
-      <p class="subtitle">From complex no-start electrical faults to routine preventive maintenance, every vehicle is serviced with engineering precision.</p>
-    </div>
+      <h2>2. How We Use Your Information</h2>
+      <ul>
+        <li>To respond to inquiries, provide repair estimates, and schedule service appointments.</li>
+        <li>To send diagnostic updates, repair approvals, pickup notices, and invoice communications.</li>
+        <li>To improve our services, maintain business records, and comply with legal obligations.</li>
+      </ul>
 
-    <div class="grid">
-      <div class="card">
-        <div class="card-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        </div>
-        <h3>Computer & Electrical Diagnostics</h3>
-        <p>Check engine light testing, CAN bus communication faults, wiring repair, sensor testing, and control module troubleshooting.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </div>
-        <h3>Engine & Mechanical Repair</h3>
-        <p>Fuel system diagnostics, cooling systems, timing components, belts, gaskets, alternators, starters, and major engine work.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
-        </div>
-        <h3>Brakes, Steering & Suspension</h3>
-        <p>Brake pads, rotors, calipers, brake fluid flushes, shocks, struts, control arms, and front-end safety inspections.</p>
-      </div>
-      <div class="card">
-        <div class="card-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
-        </div>
-        <h3>A/C & Preventive Maintenance</h3>
-        <p>A/C performance diagnostics, leak detection, recharge, synthetic oil changes, battery testing, and factory maintenance schedules.</p>
-      </div>
-    </div>
-  </section>
+      <h2>3. SMS &amp; Text Messaging</h2>
+      <p>
+        If you contact us by text message or opt in to receive SMS updates regarding your vehicle or appointment, message and data rates may apply. You may reply <strong>STOP</strong> at any time to opt out or <strong>HELP</strong> for assistance. We do not sell, rent, or share mobile phone numbers or SMS opt-in data with third parties or affiliates for marketing or promotional purposes.
+      </p>
 
-  <!-- Appointments Section -->
-  <section id="appointments">
-    <div class="bookings-box">
-      <div>
-        <span class="eyebrow" style="color:#93c5fd;">Book Your Visit</span>
-        <h3>Need Diagnostics or Service?</h3>
-        <p>Call or text our Mulberry shop directly to schedule your appointment, request an estimate, or get same-day availability.</p>
-      </div>
-      <div class="bookings-actions">
-        <a class="btn btn-primary" data-field="phone-link-cta" href="tel:+18135150202">Call (813) 515-0202</a>
-        <a class="btn btn-white-outline" data-field="sms-link-cta" href="sms:+18135150202">Send Text Message</a>
-      </div>
-      <!-- CUANDO TENGAS EL IFRAME DE MICROSOFT BOOKINGS, PÉGALO JUSTO DEBAJO DE ESTA LÍNEA -->
-    </div>
-  </section>
+      <h2>4. Third-Party Services &amp; Links</h2>
+      <p>
+        Our website uses embedded third-party services such as Google Maps, Google Fonts, and links to our Google Business Profile (and may include online scheduling tools such as Microsoft Bookings). Those providers may collect technical data (such as IP address or browser details) under their own privacy policies.
+      </p>
 
-  <!-- Contact & Location Section -->
-  <section id="contact">
-    <div class="section-head">
-      <span class="eyebrow">Visit Us</span>
-      <h2>Shop Location & Information</h2>
-      <p class="subtitle">We are glad to help you with your vehicle. Stop by, give us a call, or send a text message.</p>
-    </div>
+      <h2>5. Information Sharing &amp; Security</h2>
+      <p>
+        We do not sell your personal information. We only share data with trusted service providers necessary to operate our business (such as scheduling, invoicing, or parts-ordering tools) or when required by law. We take reasonable administrative and technical measures to protect your information, though no online transmission is completely risk-free.
+      </p>
 
-    <div class="contact-grid">
-      <div class="info-stack">
-        <div class="info-card">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <div>
-            <strong>Phone / Text (Office)</strong>
-            <a data-field="phone-link-info" href="tel:+18135150202" style="font-weight:600; font-size:1.05rem;">
-              <span data-field="phone">(813) 515-0202</span>
-            </a>
-          </div>
-        </div>
+      <h2>6. Your Choices</h2>
+      <p>
+        You may contact us at any time to request updates to or deletion of your contact information, subject to legal or record-keeping requirements.
+      </p>
 
-        <div class="info-card">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <div>
-            <strong>Shop Address</strong>
-            <span data-field="address" style="font-weight:500;">111 SW 2nd Ave, Mulberry, FL 33860</span>
-          </div>
-        </div>
+      <h2>7. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy periodically. Any changes will be posted on this page with an updated effective date.
+      </p>
 
-        <div class="info-card">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <div>
-            <strong>Working Hours (Live on Google)</strong>
-            <a href="https://share.google/jKDSqei5R3OyP0BDP" target="_blank" rel="noopener" style="color:var(--blue); font-weight:600;">
-              Check live hours & holiday updates on Google Maps ↗
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="map-wrap">
-        <iframe
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3526.2360425499764!2d-81.97795352400307!3d27.894728917201128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88dd3b48b4a32d5f%3A0xc7b6a5f4a3b9aa32!2s809%20Auto%20Repair!5e0!3m2!1sen!2sus!4v1798520354938!5m2!1sen!2sus"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"
-          title="809 Auto Repair Location">
-        </iframe>
-      </div>
-    </div>
-  </section>
+      <h2>8. Contact Us</h2>
+      <p>
+        <strong>809 Auto Repair LLC</strong><br />
+        111 SW 2nd Ave, Mulberry, FL 33860<br />
+        Phone: <a href="tel:+18135150202">(813) 515-0202</a><br />
+        Email: <a href="mailto:info@809autorepair.com">info@809autorepair.com</a>
+      </p>
+    </article>
+  </main>
 
   <footer>
     <div class="footer-inner">
-      <div>© <span id="year"></span> <strong>809 Auto Repair LLC</strong>. All rights reserved.</div>
-      <div>111 SW 2nd Ave, Mulberry, FL 33860 • (813) 515-0202</div>
+      <div>&copy; <span id="year"></span> <strong>809 Auto Repair LLC</strong>. All rights reserved.</div>
+      <div><a href="index.html">Home</a></div>
     </div>
   </footer>
 
   <script>
-    const BUSINESS_CONFIG = {
-      phoneDisplay: "(813) 515-0202",
-      phoneHref: "tel:+18135150202",
-      smsHref: "sms:+18135150202",
-      address: "111 SW 2nd Ave, Mulberry, FL 33860"
-    };
-
     document.getElementById("year").textContent = new Date().getFullYear();
-    document.querySelectorAll('[data-field="phone"]').forEach(el => el.textContent = BUSINESS_CONFIG.phoneDisplay);
-    document.querySelectorAll('[data-field="address"]').forEach(el => el.textContent = BUSINESS_CONFIG.address);
-    document.querySelectorAll('[data-field^="phone-link"]').forEach(el => el.href = BUSINESS_CONFIG.phoneHref);
-    document.querySelectorAll('[data-field^="sms-link"]').forEach(el => el.href = BUSINESS_CONFIG.smsHref);
   </script>
 
 </body>
